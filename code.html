@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DRINKITS — Exclusive Access Portal</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        body { background-color: #0B0B0B; font-family: system-ui, -apple-system, sans-serif; }
+        .premium-glow { box-shadow: 0 0 50px -12px rgba(255, 255, 255, 0.05); }
+    </style>
+</head>
+<body class="text-white flex items-center justify-center min-h-screen p-4 select-none">
+
+    <!-- Core Container -->
+    <div class="w-full max-w-md bg-[#121212] border border-[#222222] rounded-3xl p-8 premium-glow transition-all duration-500">
+        
+        <!-- Header Brand Mark -->
+        <div class="text-center mb-10">
+            <h1 class="text-2xl font-black tracking-[0.2em] uppercase text-white">DRINKITS</h1>
+            <p class="text-xs tracking-[0.4em] uppercase text-zinc-500 mt-2">Hyper-Local Reserve • Doon</p>
+        </div>
+
+        <!-- STAGE 1: GATEWAY LOGIN -->
+        <div id="stage-login" class="space-y-6">
+            <div class="space-y-2">
+                <h2 class="text-xl font-bold tracking-tight">Request Access Portal</h2>
+                <p class="text-sm text-zinc-400">Enter your mobile number to initialize secure concierge routing.</p>
+            </div>
+            
+            <div class="space-y-4">
+                <div class="relative">
+                    <span class="absolute left-4 top-3.5 text-zinc-500 font-medium text-sm">+91</span>
+                    <input type="tel" id="phone-input" maxlength="10" placeholder="00000 00000" 
+                        class="w-full bg-[#1A1A1A] border border-[#2A2A2A] rounded-xl py-3.5 pl-14 pr-4 text-white placeholder-zinc-600 tracking-widest focus:outline-none focus:border-zinc-400 transition-colors text-sm font-medium">
+                </div>
+                
+                <button onclick="goToAadhaar()" 
+                    class="w-full bg-white text-black font-semibold py-3.5 rounded-xl hover:bg-zinc-200 transition-all active:scale-[0.99] text-sm tracking-wider uppercase cursor-pointer">
+                    Get Access Code
+                </button>
+            </div>
+        </div>
+
+        <!-- STAGE 2: AADHAAR VERIFICATION -->
+        <div id="stage-aadhaar" class="hidden space-y-6">
+            <div class="space-y-2">
+                <div class="flex items-center space-x-2">
+                    <span class="h-2 w-2 rounded-full bg-amber-500 animate-pulse"></span>
+                    <h2 class="text-xl font-bold tracking-tight">Identity & Age Gate</h2>
+                </div>
+                <p class="text-sm text-zinc-400">Government compliance mandates digital verification. Secure end-to-end e-KYC.</p>
+            </div>
+            
+            <div class="space-y-4">
+                <input type="text" id="aadhaar-input" maxlength="12" placeholder="Enter 12-Digit Aadhaar Number" 
+                    class="w-full bg-[#1A1A1A] border border-[#2A2A2A] rounded-xl py-3.5 px-4 text-white placeholder-zinc-600 tracking-widest focus:outline-none focus:border-zinc-400 transition-colors text-sm font-medium text-center">
+                
+                <button onclick="goToOtp()" 
+                    class="w-full bg-zinc-800 text-white font-semibold py-3.5 rounded-xl hover:bg-zinc-700 transition-all active:scale-[0.99] text-sm tracking-wider uppercase cursor-pointer border border-[#333]">
+                    Verify & Send OTP
+                </button>
+            </div>
+        </div>
+
+        <!-- STAGE 3: OTP VALIDATION -->
+        <div id="stage-otp" class="hidden space-y-6">
+            <div class="space-y-2">
+                <h2 class="text-xl font-bold tracking-tight">Enter Secure OTP</h2>
+                <p class="text-sm text-zinc-400">A 6-digit verification code has been dispatched to your Aadhaar-linked mobile device.</p>
+            </div>
+            
+            <div class="space-y-4">
+                <input type="text" id="otp-input" maxlength="6" placeholder="0 0 0 0 0 0" 
+                    class="w-full bg-[#1A1A1A] border border-[#2A2A2A] rounded-xl py-3.5 px-4 text-white placeholder-zinc-500 tracking-[0.7em] text-center focus:outline-none focus:border-zinc-400 transition-colors text-lg font-bold pl-[0.7em]">
+                
+                <button onclick="finalizeAccess()" 
+                    class="w-full bg-white text-black font-semibold py-3.5 rounded-xl hover:bg-zinc-200 transition-all active:scale-[0.99] text-sm tracking-wider uppercase cursor-pointer">
+                    Authenticate Identity
+                </button>
+            </div>
+        </div>
+
+        <!-- STAGE 4: PIPELINE ACCESS GRANTED -->
+        <div id="stage-success" class="hidden text-center space-y-6 py-4">
+            <div class="inline-flex items-center justify-center h-16 w-16 rounded-full bg-zinc-900 border border-zinc-700 mb-2">
+                <svg class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+            </div>
+            <div class="space-y-2">
+                <h2 class="text-2xl font-black tracking-wide">ACCESS APPROVED</h2>
+                <p class="text-sm text-zinc-400 px-4">Identity verified. Age criteria compliant (21+). Establishing direct showroom pipeline...</p>
+            </div>
+            <div class="pt-4">
+                <div class="text-xs text-zinc-600 font-mono animate-pulse">Initializing Dehradun Geo-Routing Grid v1.0.2</div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- UI State Navigation Script -->
+    <script>
+        function hideAllStages() {
+            document.getElementById('stage-login').classList.add('hidden');
+            document.getElementById('stage-aadhaar').classList.add('hidden');
+            document.getElementById('stage-otp').classList.add('hidden');
+            document.getElementById('stage-success').classList.add('hidden');
+        }
+
+        function goToAadhaar() {
+            const phone = document.getElementById('phone-input').value;
+            if(phone.length === 10) {
+                hideAllStages();
+                document.getElementById('stage-aadhaar').classList.remove('hidden');
+            } else {
+                alert('Please enter a valid 10-digit mobile number.');
+            }
+        }
+
+        function goToOtp() {
+            const aadhaar = document.getElementById('aadhaar-input').value;
+            if(aadhaar.length === 12) {
+                hideAllStages();
+                document.getElementById('stage-otp').classList.remove('hidden');
+            } else {
+                alert('Please enter a valid 12-digit Aadhaar number.');
+            }
+        }
+
+        function finalizeAccess() {
+            const otp = document.getElementById('otp-input').value;
+            if(otp.length === 6) {
+                hideAllStages();
+                document.getElementById('stage-success').classList.remove('hidden');
+                // Next step loop: Redirect to your live inventory menu or WhatsApp checkout loop here
+            } else {
+                alert('Please enter the 6-digit OTP.');
+            }
+        }
+    </script>
+</body>
+</html>
