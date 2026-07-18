@@ -3,141 +3,321 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DRINKITS — Exclusive Access Portal</title>
+    <title>DRINKITS — Nightlife Reserve Grid</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <style>
-        body { background-color: #0B0B0B; font-family: system-ui, -apple-system, sans-serif; }
-        .premium-glow { box-shadow: 0 0 50px -12px rgba(255, 255, 255, 0.05); }
+        body { background-color: #050505; font-family: system-ui, -apple-system, sans-serif; }
+        .neon-border-magenta { border-color: rgba(236, 72, 153, 0.2); box-shadow: 0 0 20px -5px rgba(236, 72, 153, 0.3); }
+        .neon-border-cyan { border-color: rgba(6, 182, 212, 0.2); box-shadow: 0 0 20px -5px rgba(6, 182, 212, 0.3); }
+        .neon-text-cyan { text-shadow: 0 0 8px rgba(6, 182, 212, 0.6); }
+        .neon-glow-card { box-shadow: 0 0 40px -15px rgba(236, 72, 153, 0.15); }
     </style>
 </head>
-<body class="text-white flex items-center justify-center min-h-screen p-4 select-none">
+<body class="text-zinc-100 min-h-screen selection:bg-pink-500 selection:text-black">
 
-    <!-- Core Container -->
-    <div class="w-full max-w-md bg-[#121212] border border-[#222222] rounded-3xl p-8 premium-glow transition-all duration-500">
+    <!-- MASTER WRAPPER: BUYER APP -->
+    <div id="buyer-app" class="hidden min-h-screen flex flex-col items-center justify-center p-4">
         
-        <!-- Header Brand Mark -->
-        <div class="text-center mb-10">
-            <h1 class="text-2xl font-black tracking-[0.2em] uppercase text-white">DRINKITS</h1>
-            <p class="text-xs tracking-[0.4em] uppercase text-zinc-500 mt-2">Hyper-Local Reserve • Doon</p>
-        </div>
-
-        <!-- STAGE 1: GATEWAY LOGIN -->
-        <div id="stage-login" class="space-y-6">
-            <div class="space-y-2">
-                <h2 class="text-xl font-bold tracking-tight">Request Access Portal</h2>
-                <p class="text-sm text-zinc-400">Enter your mobile number to initialize secure concierge routing.</p>
-            </div>
+        <!-- CARD BASE CONTAINER -->
+        <div class="w-full max-w-md bg-[#0F0F11] border border-zinc-800 rounded-3xl p-8 neon-glow-card transition-all duration-500">
             
-            <div class="space-y-4">
-                <div class="relative">
-                    <span class="absolute left-4 top-3.5 text-zinc-500 font-medium text-sm">+91</span>
-                    <input type="tel" id="phone-input" maxlength="10" placeholder="00000 00000" 
-                        class="w-full bg-[#1A1A1A] border border-[#2A2A2A] rounded-xl py-3.5 pl-14 pr-4 text-white placeholder-zinc-600 tracking-widest focus:outline-none focus:border-zinc-400 transition-colors text-sm font-medium">
+            <!-- BRAND CONTAINER -->
+            <div class="text-center mb-8">
+                <h1 class="text-3xl font-black tracking-[0.25em] text-white">DRINKITS</h1>
+                <p class="text-[10px] tracking-[0.4em] uppercase text-pink-500 font-semibold mt-1">10-MIN NIGHTLIFE RESERVE</p>
+            </div>
+
+            <!-- STAGE 1: PHONE GATEWAY -->
+            <div id="stage-login" class="space-y-6">
+                <div class="space-y-1">
+                    <h2 class="text-lg font-bold tracking-tight text-white">Initialize Secures Link</h2>
+                    <p class="text-xs text-zinc-400">Enter your mobile number to clear network routing rails.</p>
+                </div>
+                <div class="space-y-4">
+                    <div class="relative">
+                        <span class="absolute left-4 top-3.5 text-zinc-500 font-medium text-sm">+91</span>
+                        <input type="tel" id="phone-input" maxlength="10" placeholder="00000 00000" 
+                            class="w-full bg-[#151518] border border-zinc-800 rounded-xl py-3.5 pl-14 pr-4 text-white placeholder-zinc-600 tracking-widest focus:outline-none focus:border-pink-500/50 focus:ring-1 focus:ring-pink-500/30 transition-all text-sm font-medium">
+                    </div>
+                    <button onclick="handlePhoneSubmit()" class="w-full bg-white text-black font-bold py-3.5 rounded-xl hover:bg-zinc-200 transition-all text-xs tracking-widest uppercase cursor-pointer">
+                        Request Verification Token
+                    </button>
+                </div>
+            </div>
+
+            <!-- STAGE 2: AADHAAR ID SPLASH -->
+            <div id="stage-aadhaar" class="hidden space-y-6">
+                <div class="space-y-1">
+                    <div class="flex items-center space-x-2">
+                        <span class="h-2 w-2 rounded-full bg-pink-500 animate-pulse"></span>
+                        <h2 class="text-lg font-bold tracking-tight text-white">Government Age Gate</h2>
+                    </div>
+                    <p class="text-xs text-zinc-400">UIDAI-compliant pipeline authentication required to confirm legal age (21+).</p>
+                </div>
+                <div class="space-y-4">
+                    <input type="text" id="aadhaar-input" maxlength="12" placeholder="0000 0000 0000" 
+                        class="w-full bg-[#151518] border border-zinc-800 rounded-xl py-3.5 px-4 text-white placeholder-zinc-600 tracking-[0.2em] text-center focus:outline-none focus:border-pink-500/50 focus:ring-1 focus:ring-pink-500/30 transition-all text-sm font-semibold">
+                    <button onclick="handleAadhaarSubmit()" class="w-full bg-pink-600 text-white font-bold py-3.5 rounded-xl hover:bg-pink-500 transition-all text-xs tracking-widest uppercase cursor-pointer shadow-lg shadow-pink-900/20">
+                        Transmit Secure KYC Request
+                    </button>
+                </div>
+            </div>
+
+            <!-- STAGE 3: SECURITY SIGN-OFF (OTP) -->
+            <div id="stage-otp" class="hidden space-y-6">
+                <div class="space-y-1">
+                    <h2 class="text-lg font-bold tracking-tight text-white">Input Network Token</h2>
+                    <p class="text-xs text-zinc-400">A one-time validation password has been routed to your linked device.</p>
+                </div>
+                <div class="space-y-4">
+                    <input type="text" id="otp-input" maxlength="6" placeholder="••••••" 
+                        class="w-full bg-[#151518] border border-zinc-800 rounded-xl py-3.5 px-4 text-white placeholder-zinc-700 tracking-[0.6em] text-center focus:outline-none focus:border-pink-500/50 transition-all text-base font-black pl-[1.6em]">
+                    <button onclick="handleOtpSubmit()" class="w-full bg-white text-black font-bold py-3.5 rounded-xl hover:bg-zinc-200 transition-all text-xs tracking-widest uppercase cursor-pointer">
+                        Authenticate & Unlock Vault
+                    </button>
+                </div>
+            </div>
+
+            <!-- STAGE 4: BUYER MARKETPLACE CATALOG -->
+            <div id="stage-marketplace" class="hidden space-y-6">
+                <div class="flex justify-between items-center border-b border-zinc-800 pb-4">
+                    <div>
+                        <h2 class="text-sm font-bold tracking-wider text-white uppercase">Vault Catalog</h2>
+                        <p class="text-[10px] text-emerald-400 font-mono flex items-center gap-1">
+                            <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-ping"></span> Secure Grid Connected
+                        </p>
+                    </div>
+                    <span class="text-[10px] bg-zinc-900 border border-zinc-800 px-2.5 py-1 rounded-full text-zinc-400 font-mono">Doon Central</span>
                 </div>
                 
-                <button onclick="goToAadhaar()" 
-                    class="w-full bg-white text-black font-semibold py-3.5 rounded-xl hover:bg-zinc-200 transition-all active:scale-[0.99] text-sm tracking-wider uppercase cursor-pointer">
-                    Get Access Code
-                </button>
-            </div>
-        </div>
-
-        <!-- STAGE 2: AADHAAR VERIFICATION -->
-        <div id="stage-aadhaar" class="hidden space-y-6">
-            <div class="space-y-2">
-                <div class="flex items-center space-x-2">
-                    <span class="h-2 w-2 rounded-full bg-amber-500 animate-pulse"></span>
-                    <h2 class="text-xl font-bold tracking-tight">Identity & Age Gate</h2>
+                <!-- Dynamic Item Grid -->
+                <div id="catalog-container" class="space-y-3 max-h-[320px] overflow-y-auto pr-1">
+                    <!-- Script dynamically renders products here -->
                 </div>
-                <p class="text-sm text-zinc-400">Government compliance mandates digital verification. Secure end-to-end e-KYC.</p>
-            </div>
-            
-            <div class="space-y-4">
-                <input type="text" id="aadhaar-input" maxlength="12" placeholder="Enter 12-Digit Aadhaar Number" 
-                    class="w-full bg-[#1A1A1A] border border-[#2A2A2A] rounded-xl py-3.5 px-4 text-white placeholder-zinc-600 tracking-widest focus:outline-none focus:border-zinc-400 transition-colors text-sm font-medium text-center">
-                
-                <button onclick="goToOtp()" 
-                    class="w-full bg-zinc-800 text-white font-semibold py-3.5 rounded-xl hover:bg-zinc-700 transition-all active:scale-[0.99] text-sm tracking-wider uppercase cursor-pointer border border-[#333]">
-                    Verify & Send OTP
-                </button>
-            </div>
-        </div>
 
-        <!-- STAGE 3: OTP VALIDATION -->
-        <div id="stage-otp" class="hidden space-y-6">
-            <div class="space-y-2">
-                <h2 class="text-xl font-bold tracking-tight">Enter Secure OTP</h2>
-                <p class="text-sm text-zinc-400">A 6-digit verification code has been dispatched to your Aadhaar-linked mobile device.</p>
+                <!-- CHECKOUT PANEL -->
+                <div class="border-t border-zinc-800 pt-4 space-y-3">
+                    <div class="flex justify-between items-center text-xs text-zinc-400">
+                        <span>Total Checkout (MRP + Fees)</span>
+                        <span id="total-price-display" class="font-mono text-white text-sm font-bold">₹0</span>
+                    </div>
+                    <button onclick="triggerCheckout()" class="w-full bg-emerald-600 text-white font-bold py-3.5 rounded-xl hover:bg-emerald-500 transition-all text-xs tracking-widest uppercase cursor-pointer shadow-lg shadow-emerald-950/30">
+                        Dispatch 10-Min Delivery
+                    </button>
+                </div>
             </div>
-            
-            <div class="space-y-4">
-                <input type="text" id="otp-input" maxlength="6" placeholder="0 0 0 0 0 0" 
-                    class="w-full bg-[#1A1A1A] border border-[#2A2A2A] rounded-xl py-3.5 px-4 text-white placeholder-zinc-500 tracking-[0.7em] text-center focus:outline-none focus:border-zinc-400 transition-colors text-lg font-bold pl-[0.7em]">
-                
-                <button onclick="finalizeAccess()" 
-                    class="w-full bg-white text-black font-semibold py-3.5 rounded-xl hover:bg-zinc-200 transition-all active:scale-[0.99] text-sm tracking-wider uppercase cursor-pointer">
-                    Authenticate Identity
-                </button>
-            </div>
-        </div>
 
-        <!-- STAGE 4: PIPELINE ACCESS GRANTED -->
-        <div id="stage-success" class="hidden text-center space-y-6 py-4">
-            <div class="inline-flex items-center justify-center h-16 w-16 rounded-full bg-zinc-900 border border-zinc-700 mb-2">
-                <svg class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                </svg>
-            </div>
-            <div class="space-y-2">
-                <h2 class="text-2xl font-black tracking-wide">ACCESS APPROVED</h2>
-                <p class="text-sm text-zinc-400 px-4">Identity verified. Age criteria compliant (21+). Establishing direct showroom pipeline...</p>
-            </div>
-            <div class="pt-4">
-                <div class="text-xs text-zinc-600 font-mono animate-pulse">Initializing Dehradun Geo-Routing Grid v1.0.2</div>
-            </div>
         </div>
-
     </div>
 
-    <!-- UI State Navigation Script -->
+    <!-- MASTER WRAPPER: SHOWROOM OWNER DASHBOARD -->
+    <div id="showroom-app" class="hidden min-h-screen flex flex-col items-center justify-center p-4">
+        <div class="w-full max-w-xl bg-[#09090B] border border-cyan-900/30 rounded-3xl p-8 neon-border-cyan transition-all duration-500">
+            
+            <div class="flex justify-between items-center border-b border-zinc-800 pb-5 mb-6">
+                <div>
+                    <h1 class="text-xl font-black tracking-widest text-white uppercase flex items-center gap-2">
+                        DRINKITS <span class="text-xs px-2 py-0.5 bg-cyan-950 border border-cyan-800 text-cyan-400 rounded-md font-mono">PARTNER NODE</span>
+                    </h1>
+                    <p class="text-[10px] text-zinc-400 tracking-wider mt-1">Rajpur Road Showroom Operations Terminal</p>
+                </div>
+                <div class="text-right">
+                    <span class="inline-block h-2 w-2 rounded-full bg-cyan-400 animate-pulse mr-1"></span>
+                    <span class="text-[10px] text-cyan-400 font-mono uppercase tracking-widest">Live Integration</span>
+                </div>
+            </div>
+
+            <!-- SKU INVENTORY MANAGEMENT -->
+            <div class="space-y-4">
+                <h3 class="text-xs font-bold uppercase tracking-widest text-zinc-400">Live Stock Matrix</h3>
+                <div id="vendor-stock-list" class="space-y-3">
+                    <!-- Script renders vendor management cards here -->
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- APPLICATION LIFECYCLE MANAGEMENT SCRIPT -->
     <script>
-        function hideAllStages() {
-            document.getElementById('stage-login').classList.add('hidden');
-            document.getElementById('stage-aadhaar').classList.add('hidden');
-            document.getElementById('stage-otp').classList.add('hidden');
-            document.getElementById('stage-success').classList.add('hidden');
-        }
+        // Global Shared Memory State
+        const AppState = {
+            products: [
+                { id: "p1", name: "Glenfiddich 12 Years Single Malt", price: 5800, category: "Whiskey", available: true },
+                { id: "p2", name: "Jameson Irish Whiskey Triple Distilled", price: 2400, category: "Whiskey", available: true },
+                { id: "p3", name: "Absolut Vodka Premium Original", price: 2100, category: "Vodka", available: true },
+                { id: "p4", name: "Corona Extra Premium Beer (6 Pack)", price: 1140, category: "Beer", available: true }
+            ],
+            cart: {}
+        };
 
-        function goToAadhaar() {
-            const phone = document.getElementById('phone-input').value;
-            if(phone.length === 10) {
-                hideAllStages();
-                document.getElementById('stage-aadhaar').classList.remove('hidden');
+        // Routing Controller based on Window Hash Parameters
+        function routeManager() {
+            const currentHash = window.location.hash;
+            if (currentHash === '#showroom') {
+                document.getElementById('buyer-app').classList.add('hidden');
+                document.getElementById('showroom-app').classList.remove('hidden');
+                renderVendorConsole();
             } else {
-                alert('Please enter a valid 10-digit mobile number.');
+                document.getElementById('showroom-app').classList.add('hidden');
+                document.getElementById('buyer-app').classList.remove('hidden');
+                renderMarketplaceCatalog();
             }
         }
 
-        function goToOtp() {
-            const aadhaar = document.getElementById('aadhaar-input').value;
-            if(aadhaar.length === 12) {
-                hideAllStages();
-                document.getElementById('stage-otp').classList.remove('hidden');
+        // State View Switching Utilities
+        function changeBuyerStage(targetStageId) {
+            const stages = ['stage-login', 'stage-aadhaar', 'stage-otp', 'stage-marketplace'];
+            stages.forEach(id => document.getElementById(id).classList.add('hidden'));
+            document.getElementById(targetStageId).classList.remove('hidden');
+        }
+
+        // Stage 1 Transition Check
+        function handlePhoneSubmit() {
+            const num = document.getElementById('phone-input').value;
+            if (num.length === 10 && /^\d+$/.test(num)) {
+                changeBuyerStage('stage-aadhaar');
             } else {
-                alert('Please enter a valid 12-digit Aadhaar number.');
+                alert('ValidationError: Input must register an exact 10-digit numerical value.');
             }
         }
 
-        function finalizeAccess() {
-            const otp = document.getElementById('otp-input').value;
-            if(otp.length === 6) {
-                hideAllStages();
-                document.getElementById('stage-success').classList.remove('hidden');
-                // Next step loop: Redirect to your live inventory menu or WhatsApp checkout loop here
+        // Stage 2 Transition Check
+        function handleAadhaarSubmit() {
+            const uid = document.getElementById('aadhaar-input').value;
+            if (uid.length === 12 && /^\d+$/.test(uid)) {
+                changeBuyerStage('stage-otp');
             } else {
-                alert('Please enter the 6-digit OTP.');
+                alert('ValidationError: Identity string must measure exactly 12 continuous digits.');
             }
         }
+
+        // Stage 3 Validation Check & Dynamic Access Authorization
+        function handleOtpSubmit() {
+            const token = document.getElementById('otp-input').value;
+            if (token.length === 6 && /^\d+$/.test(token)) {
+                changeBuyerStage('stage-marketplace');
+            } else {
+                alert('SecurityTokenError: Provided validation pass must clear a 6-digit signature logic.');
+            }
+        }
+
+        // Render Marketplace Architecture for Consumer Node
+        function renderMarketplaceCatalog() {
+            const container = document.getElementById('catalog-container');
+            container.innerHTML = '';
+            
+            AppState.products.forEach(item => {
+                if (!item.available) return; // Completely filter out items turned off by the vendor terminal
+                
+                const cartQty = AppState.cart[item.id] || 0;
+                
+                const itemCard = document.createElement('div');
+                itemCard classList = "bg-[#141417] border border-zinc-800/80 p-4 rounded-xl flex items-center justify-between transition-all hover:border-zinc-700";
+                itemCard.innerHTML = `
+                    <div>
+                        <span class="text-[9px] uppercase font-mono tracking-wider text-pink-500 bg-pink-950/40 px-2 py-0.5 rounded border border-pink-900/30">${item.category}</span>
+                        <h4 class="text-xs font-bold text-white mt-1.5 tracking-wide">${item.name}</h4>
+                        <p class="text-xs font-mono font-bold text-zinc-400 mt-1">₹${item.price}</p>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        ${cartQty > 0 ? `
+                            <button onclick="modifyCartQuantity('${item.id}', -1)" class="h-7 w-7 rounded-lg bg-zinc-800 hover:bg-zinc-700 flex items-center justify-center font-bold text-sm select-none cursor-pointer text-zinc-300">-</button>
+                            <span class="text-xs font-mono font-bold text-white w-4 text-center">${cartQty}</span>
+                        ` : ''}
+                        <button onclick="modifyCartQuantity('${item.id}', 1)" class="h-7 px-3 rounded-lg bg-white text-black hover:bg-zinc-200 flex items-center justify-center font-bold text-xs select-none cursor-pointer tracking-wider uppercase">+</button>
+                    </div>
+                `;
+                container.appendChild(itemCard);
+            });
+            updatePriceMetrics();
+        }
+
+        // Cart State Mutation Operations
+        function modifyCartQuantity(itemId, adjustment) {
+            const currentQty = AppState.cart[itemId] || 0;
+            const newQty = currentQty + adjustment;
+            
+            if (newQty <= 0) {
+                delete AppState.cart[itemId];
+            } else {
+                AppState.cart[itemId] = newQty;
+            }
+            renderMarketplaceCatalog();
+        }
+
+        // Track and Calculate Checkout Totals
+        function updatePriceMetrics() {
+            let runningSum = 0;
+            Object.keys(AppState.cart).forEach(id => {
+                const matchedProduct = AppState.products.find(p => p.id === id);
+                if (matchedProduct) {
+                    runningSum += (matchedProduct.price * AppState.cart[id]);
+                }
+            });
+            
+            // Add custom logistics convenience fee and premium packaging wrap margins if items exist
+            const calculatedTotal = runningSum > 0 ? (runningSum + 79 + 49) : 0;
+            document.getElementById('total-price-display').innerText = `₹${calculatedTotal}`;
+        }
+
+        // Execute Simulated Dispatch Routing Context
+        function triggerCheckout() {
+            let itemCounts = Object.keys(AppState.cart).length;
+            if (itemCounts === 0) {
+                alert('OperationalFailure: Cart contains zero registered assets.');
+                return;
+            }
+            alert('Order Transmitted Securely! Dispatching hyper-local partner riders to Rajpur Road Hub node.');
+            AppState.cart = {};
+            renderMarketplaceCatalog();
+        }
+
+        // Render Showroom Administration Node View Panel
+        function renderVendorConsole() {
+            const container = document.getElementById('vendor-stock-list');
+            container.innerHTML = '';
+
+            AppState.products.forEach(item => {
+                const row = document.createElement('div');
+                row classList = "bg-[#121214] border border-zinc-800 p-4 rounded-xl flex items-center justify-between";
+                row.innerHTML = `
+                    <div>
+                        <h4 class="text-xs font-bold text-white tracking-wide">${item.name}</h4>
+                        <p class="text-[11px] font-mono font-semibold text-cyan-400 mt-0.5">Base MRP: ₹${item.price}</p>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <span class="text-xs font-mono font-medium ${item.available ? 'text-emerald-400' : 'text-rose-500'}">
+                            ${item.available ? '● ONLINE STOCK' : '○ DEPLETED'}
+                        </span>
+                        <button onclick="toggleVendorAvailability('${item.id}')" 
+                            class="px-3 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-wider transition-all border cursor-pointer
+                            ${item.available ? 'bg-zinc-900 border-zinc-700 text-rose-400 hover:bg-rose-950/30' : 'bg-cyan-500 border-cyan-400 text-black hover:bg-cyan-400'}">
+                            ${item.available ? 'Mark Out' : 'Restock Item'}
+                        </button>
+                    </div>
+                `;
+                container.appendChild(row);
+            });
+        }
+
+        // Toggle Live Global Product Status from Vendor Node
+        function toggleVendorAvailability(itemId) {
+            const designTarget = AppState.products.find(p => p.id === itemId);
+            if (designTarget) {
+                designTarget.available = !designTarget.available;
+                
+                // Clear active client allocation matrices if inventory drop triggers dead state
+                if(!designTarget.available && AppState.cart[itemId]) {
+                    delete AppState.cart[itemId];
+                }
+                renderVendorConsole();
+            }
+        }
+
+        // Bind Window Routing Watchers to Lifecycle Events
+        window.addEventListener('hashchange', routeManager);
+        window.addEventListener('DOMContentLoaded', routeManager);
     </script>
 </body>
 </html>
